@@ -11,3 +11,104 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+enum Role { 
+  CUSTOMER 
+  SELLER 
+  ADMIN 
+}
+
+enum OrderStatus { 
+  PENDING 
+  CONFIRMED 
+  PICKED_UP 
+  CANCELLED 
+  REJECTED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  phone     String   @unique
+  name      String?
+  role      Role     @default(CUSTOMER)
+  isBlocked Boolean  @default(false)
+  createdAt DateTime @default(now())
+  shop      Shop?
+  orders    Order[]
+}
+
+model OtpCode {
+  id        String   @id @default(cuid())
+  phone     String
+  codeHash  String
+  expiresAt DateTime
+  used      Boolean  @default(false)
+  createdAt DateTime @default(now())
+  @@index([phone])
+}
+
+model Shop {
+  id         String    @id @default(cuid())
+  ownerId    String    @unique
+  owner      User      @relation(fields: [ownerId], references: [id])
+  name       String
+  address    String
+  wilaya     String
+  commune    String?
+  latitude   Float?
+  longitude  Float?
+  openHours  String?
+  isVerified Boolean   @default(false)
+  createdAt  DateTime  @default(now())
+  products   Product[]
+}
+
+model Category {
+  id       String    @id @default(cuid())
+  name     String    @unique
+  products Product[]
+}
+
+model Product {
+  id          String         @id @default(cuid())
+  shopId      String
+  shop        Shop           @relation(fields: [shopId], references: [id])
+  categoryId  String?
+  category    Category?      @relation(fields: [categoryId], references: [id])
+  title       String
+  description String?
+  price       Int            // DZD
+  stock       Int            @default(0)
+  isActive    Boolean        @default(true)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  images      ProductImage[]
+  orders      Order[]
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  position  Int     @default(0)
+}
+
+model Order {
+  id           String      @id @default(cuid())
+  orderNumber  Int         @unique @default(autoincrement()) // shown on the receipt
+  userId       String
+  user         User        @relation(fields: [userId], references: [id])
+  productId    String
+  product      Product     @relation(fields: [productId], references: [id])
+  quantity     Int         @default(1)
+  unitPrice    Int
+  totalPrice   Int
+  status       OrderStatus @default(PENDING)
+  pickupCode   String      @unique
+  cancelReason String?
+  confirmedAt  DateTime?
+  pickedUpAt   DateTime?
+  createdAt    DateTime    @default(now())
+  @@index([status])
+}
