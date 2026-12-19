@@ -1,8 +1,18 @@
 import 'dotenv/config';
 import { z } from 'zod';
 
-export const env = z.object({
-  PORT: z.coerce.number().default(4000),
-  DATABASE_URL: z.string(),
-  JWT_SECRET: z.string().min(8),
-}).parse(process.env);
+const envSchema = z.object({
+  NODE_ENV: z
+    .enum(['development', 'test', 'production'])
+    .default('development'),
+
+  PORT: z.coerce.number().int().positive().default(4000),
+
+  DATABASE_URL: z.string().min(1),
+
+  JWT_SECRET: z.string().min(32),
+
+  OTP_DEV_LOG: z.enum(['true', 'false']).default('false'),
+});
+
+export const env = envSchema.parse(process.env);
