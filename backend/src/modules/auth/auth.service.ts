@@ -7,6 +7,8 @@ import { prisma } from '../../lib/prisma.js';
 import { env } from '../../config/env.js';
 import { AppError } from '../../utils/AppError.js';
 
+import type { ProfileInput } from './auth.schema.js';
+import type { Prisma } from '../../generated/prisma/client.js';
 // OTP configuration
 const OTP_EXPIRATION = 5 * 60 * 1000;
 const OTP_COOLDOWN = 60 * 1000;
@@ -275,3 +277,169 @@ export async function verifyOtp(
     isProfileComplete,
   };
 }
+
+
+// Fields returned when retrieving a profile
+const profileSelect = {
+  id: true,
+  phone: true,
+  name: true,
+  firstName: true,
+  lastName: true,
+  city: true,
+  role: true,
+  isBlocked: true,
+  offersOptIn: true,
+  createdAt: true,
+  updatedAt: true,
+  interests: {
+    select: {
+      category: {
+        select: {
+          id: true,
+          name: true,
+        },
+      },
+    },
+  },
+} as const;
+
+type UserProfile = Prisma.UserGetPayload<{
+  select: typeof profileSelect;
+}>;
+
+// Format the profile response
+function formatProfile(user: UserProfile) {
+  return {
+    ...user,
+    interests: user.interests.map(
+      (interest) => interest.category
+    ),
+    isProfileComplete: Boolean(
+      user.firstName &&
+      user.lastName &&
+      user.city
+    ),
+  };
+}
+
+// Retrieve authenticated user
+export async function getMe(userId: string) {
+  const user = await prisma.user.findUnique({
+    where: {
+      id: userId,
+    },
+    select: profileSelect,
+  });
+
+  if (!user) {
+    throw new AppError(404, 'User not found');
+  }
+
+  if (user.isBlocked) {
+    throw new AppError(403, 'Account blocked');
+  }
+
+  return formatProfile(user);
+}
+
+// Retrieve available interest categories
+export async function getInterests() {
+  return prisma.category.findMany({
+    select: {
+      id: true,
+      name: true,
+    },
+    orderBy: {
+      name: 'asc',
+    },
+  });
+}
+
+// Complete customer profile
+export async function completeProfile(
+  userId: string,
+  data: ProfileInput
+) {
+  return prisma.$transaction(async (tx) => {
+    // Remove duplicate category IDs
+    const categoryIds = data.interests
+      ? [...new Set(data.interests)]
+      : undefined;
+
+    // Validate the selected categories
+    if (categoryIds !== undefined) {
+      const categories = await tx.category.findMany({
+        where: {
+          id: {
+            in: categoryIds,
+          },
+        },
+        select: {
+          id: true,
+        },
+      });
+
+      if (categories.length !== categoryIds.length) {
+        throw new AppError(
+          400,
+          'One or more categories are invalid'
+        );
+      }
+    }
+
+    // Update only active customer accounts
+    const result = await tx.user.updateMany({
+      where: {
+        id: userId,
+        role: 'CUSTOMER',
+        isBlocked: false,
+      },
+      data: {
+        firstName: data.firstName,
+        lastName: data.lastName,
+        name: `${data.firstName} ${data.lastName}`,
+        city: data.city,
+
+        ...(data.offersOptIn !== undefined
+          ? { offersOptIn: data.offersOptIn }
+          : {}),
+      },
+    });
+
+    if (result.count === 0) {
+      throw new AppError(
+        403,
+        'Profile update not allowed'
+      );
+    }
+
+    // Replace selected interests if provided
+    if (categoryIds !== undefined) {
+      await tx.usersInterests.deleteMany({
+        where: {
+          userId,
+        },
+      });
+
+      if (categoryIds.length > 0) {
+        await tx.usersInterests.createMany({
+          data: categoryIds.map((categoryId) => ({
+            userId,
+            categoryId,
+          })),
+        });
+      }
+    }
+
+    const user = await tx.user.findUniqueOrThrow({
+      where: {
+        id: userId,
+      },
+      select: profileSelect,
+    });
+
+    return formatProfile(user);
+  });
+}
+

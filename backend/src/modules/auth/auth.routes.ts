@@ -4,27 +4,47 @@ import { Router } from 'express';
 import {
   requestOtpController,
   verifyOtpController,
+  getMeController,
+  getInterestsController,
+  completeProfileController,
 } from './auth.controller.js';
 
-import { requireAuth } from '@/middleware/auth.js';
-import { prisma } from '@/lib/prisma.js';
+import {
+  requireAuth,
+  requireRole,
+} from '@/middleware/auth.js';
 
 const router = Router();
 
 // Public routes
-router.post('/request-otp', requestOtpController);
+router.post(
+  '/request-otp',
+  requestOtpController
+);
 
-router.post('/verify-otp', verifyOtpController);
+router.post(
+  '/verify-otp',
+  verifyOtpController
+);
 
 // Protected routes
-router.get('/me', requireAuth, async (req, res) => {
-  const user = await prisma.user.findUnique({
-    where: {
-      id: req.user!.id,
-    },
-  });
+router.get(
+  '/me',
+  requireAuth,
+  getMeController
+);
 
-  res.json(user);
-});
+router.get(
+  '/interests',
+  requireAuth,
+  getInterestsController
+);
+
+router.patch(
+  '/profile',
+  requireAuth,
+  requireRole('CUSTOMER'),
+  completeProfileController
+);
 
 export default router;
