@@ -7,6 +7,7 @@ import {
   getMeController,
   getInterestsController,
   completeProfileController,
+  refreshTokenController,
 } from './auth.controller.js';
 
 import {
@@ -25,6 +26,11 @@ router.post(
 router.post(
   '/verify-otp',
   verifyOtpController
+);
+
+router.post(
+  '/refresh',
+  refreshTokenController
 );
 
 // Protected routes

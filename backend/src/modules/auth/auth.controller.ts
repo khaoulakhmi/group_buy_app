@@ -5,6 +5,7 @@ import {
   requestOtpSchema,
   verifyOtpSchema,
   profileSchema,
+  refreshTokenSchema,
 } from './auth.schema.js';
 
 import {
@@ -14,7 +15,7 @@ import {
   getInterests,
   completeProfile,
 } from './auth.service.js';
-
+import { rotateRefreshToken } from './token.service.js';
 // Request OTP
 export async function requestOtpController(
   req: Request,
@@ -69,6 +70,22 @@ export async function completeProfileController(
   const result = await completeProfile(
     req.user!.id,
     data
+  );
+
+  return res.status(200).json(result);
+}
+
+
+// Refresh authentication tokens
+export async function refreshTokenController(
+  req: Request,
+  res: Response
+) {
+  const { refreshToken } =
+    refreshTokenSchema.parse(req.body);
+
+  const result = await rotateRefreshToken(
+    refreshToken
   );
 
   return res.status(200).json(result);

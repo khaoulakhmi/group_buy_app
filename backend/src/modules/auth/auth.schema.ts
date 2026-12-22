@@ -49,6 +49,21 @@ export const profileSchema = z
   })
   .strict();
 
+
+// Refresh token validation
+export const refreshTokenSchema = z
+  .object({
+    refreshToken: z.string().regex(
+      /^[a-f0-9]{64}$/,
+      'Invalid refresh token format'
+    ),
+  })
+  .strict();
+
+export type RefreshTokenInput = z.infer<
+  typeof refreshTokenSchema
+>;
+
 // TypeScript types
 export type RequestOtpInput = z.infer<typeof requestOtpSchema>;
 
