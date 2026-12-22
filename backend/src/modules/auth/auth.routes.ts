@@ -13,14 +13,20 @@ import {
 
 import { requireAuth, requireRole } from "@/middleware/auth.js";
 
+import {
+  requestOtpLimiter,
+  verifyOtpLimiter,
+  refreshTokenLimiter,
+} from "@/middleware/authRateLimit.js";
+
 const router = Router();
 
 // Public routes
-router.post("/request-otp", requestOtpController);
+router.post("/request-otp", requestOtpLimiter, requestOtpController);
 
-router.post("/verify-otp", verifyOtpController);
+router.post("/verify-otp", verifyOtpLimiter, verifyOtpController);
 
-router.post("/refresh", refreshTokenController);
+router.post("/refresh", refreshTokenLimiter, refreshTokenController);
 
 // Protected routes
 router.get("/me", requireAuth, getMeController);
