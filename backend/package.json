@@ -5,10 +5,13 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "tsx watch src/index.ts",
-    "build": "tsc & tsc-alias",
-    "start": "node dist/index.js"
+    "build": "tsc && tsc-alias",
+    "start": "node dist/index.js",
+    "test": "node --import tsx --test tests/auth.schema.test.ts tests/auth.integration.test.ts",
+    "test:unit": "node --import tsx --test tests/auth.schema.test.ts",
+    "test:integration": "node --import tsx --test tests/auth.integration.test.ts",
+    "test:db": "prisma migrate deploy --config prisma.test.config.ts"
   },
   "keywords": [],
   "author": "",
