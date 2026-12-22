@@ -1,7 +1,7 @@
 
 import { randomInt } from 'node:crypto';
 import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
+import { createSession } from './token.service.js';
 
 import { prisma } from '../../lib/prisma.js';
 import { env } from '../../config/env.js';
@@ -125,8 +125,8 @@ export async function verifyOtp(
   phone: string,
   code: string
 ) {
-  const user = await prisma.$transaction(async (tx) => {
-    // Prevent simultaneous verification of the same OTP
+  const result = await prisma.$transaction(async (tx) => {
+    // Prevent concurrent OTP verification
     await tx.$queryRaw`
       SELECT pg_advisory_xact_lock(
         hashtext(${phone}::text)
@@ -135,7 +135,7 @@ export async function verifyOtp(
 
     const now = new Date();
 
-    // Count failed attempts across recent OTPs
+    // Count recent failed attempts
     const recentAttempts = await tx.otpCode.aggregate({
       where: {
         phone,
@@ -160,7 +160,7 @@ export async function verifyOtp(
       );
     }
 
-    // Find the latest valid OTP
+    // Find valid OTP
     const otp = await tx.otpCode.findFirst({
       where: {
         phone,
@@ -181,7 +181,7 @@ export async function verifyOtp(
       return null;
     }
 
-    // Verify the OTP
+    // Verify OTP
     const isValid = await bcrypt.compare(
       code,
       otp.codeHash
@@ -204,12 +204,12 @@ export async function verifyOtp(
       return null;
     }
 
-    // Check expiration again after comparison
+    // Recheck expiration
     if (otp.expiresAt.getTime() <= Date.now()) {
       return null;
     }
 
-    // Mark the OTP as consumed
+    // Consume OTP
     await tx.otpCode.update({
       where: {
         id: otp.id,
@@ -219,8 +219,8 @@ export async function verifyOtp(
       },
     });
 
-    // Find existing user or register a new customer
-    return tx.user.upsert({
+    // Find or create the user
+    const user = await tx.user.upsert({
       where: {
         phone,
       },
@@ -241,30 +241,45 @@ export async function verifyOtp(
         createdAt: true,
       },
     });
-  }, { isolationLevel: 'ReadCommitted' });
 
-  if (!user) {
-    throw new AppError(400, 'Invalid or expired OTP');
+    // Do not create sessions for blocked users
+    if (user.isBlocked) {
+      return {
+        user,
+        tokens: null,
+      };
+    }
+
+    // Create authenticated session and token pair
+    const tokens = await createSession(
+      tx,
+      user.id,
+      user.role
+    );
+
+    return {
+      user,
+      tokens,
+    };
+  }, {
+    isolationLevel: 'ReadCommitted',
+  });
+
+  // Reject invalid OTP outside transaction
+  if (!result) {
+    throw new AppError(
+      400,
+      'Invalid or expired OTP'
+    );
   }
 
-  if (user.isBlocked) {
+  const { user, tokens } = result;
+
+  // Reject blocked accounts
+  if (!tokens) {
     throw new AppError(403, 'Account blocked');
   }
 
-  // Generate JWT access token
-  const token = jwt.sign(
-    {
-      id: user.id,
-      role: user.role,
-    },
-    env.JWT_SECRET,
-    {
-      algorithm: 'HS256',
-      expiresIn: '24h',
-    }
-  );
-
-  // Determine if the customer completed registration
   const isProfileComplete = Boolean(
     user.firstName &&
     user.lastName &&
@@ -272,11 +287,12 @@ export async function verifyOtp(
   );
 
   return {
-    token,
+    ...tokens,
     user,
     isProfileComplete,
   };
 }
+
 
 
 // Fields returned when retrieving a profile
