@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Stack } from "expo-router";
+import { LocaleProvider, Stack } from "expo-router";
 import { useFonts } from "expo-font";
 import * as SplashScreen from "expo-splash-screen";
 
@@ -11,6 +11,8 @@ import {
 } from "@expo-google-fonts/ibm-plex-sans-arabic";
 
 import { colors, fontFamily } from "@/theme";
+import "@/i18n";
+import { useTranslation } from "react-i18next";
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -21,6 +23,9 @@ export default function RootLayout() {
     [fontFamily.semiBold]: IBMPlexSansArabic_600SemiBold,
     [fontFamily.bold]: IBMPlexSansArabic_700Bold,
   });
+  const { i18n } = useTranslation();
+
+  const direction = i18n.dir();
 
   useEffect(() => {
     if (fontsLoaded || fontError) {
@@ -37,13 +42,16 @@ export default function RootLayout() {
   }
 
   return (
+  <LocaleProvider direction={direction}>
     <Stack
       screenOptions={{
         headerShown: false,
         contentStyle: {
           backgroundColor: colors.surface,
+          direction,
         },
       }}
     />
-  );
+  </LocaleProvider>
+);
 }

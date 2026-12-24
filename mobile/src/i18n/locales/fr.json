@@ -1,0 +1,27 @@
+{
+  "common": {
+    "continue": "Continuer",
+    "cancel": "Annuler",
+    "loading": "Veuillez patienter...",
+    "back": "Retour",
+    "retry": "Réessayer",
+    "confirm": "Confirmer"
+  },
+  "auth": {
+    "welcome": "Bienvenue sur Ouarsenis",
+    "slogan": "Achetez ensemble, économisez plus",
+    "login": "Se connecter",
+    "phoneNumber": "Numéro de téléphone",
+    "enterPhone": "Saisissez votre numéro de téléphone pour continuer",
+    "invalidPhone": "Numéro de téléphone invalide",
+    "verificationCode": "Code de vérification",
+    "enterOtp": "Saisissez le code de vérification reçu",
+    "resendOtp": "Renvoyer le code",
+    "invalidOtp": "Code de vérification invalide ou expiré",
+    "logout": "Se déconnecter"
+  },
+  "errors": {
+    "network": "Impossible de se connecter au serveur",
+    "unexpected": "Une erreur inattendue est survenue"
+  }
+}

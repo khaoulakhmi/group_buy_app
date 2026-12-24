@@ -26,7 +26,7 @@ export function AppText({
         typography[variant],
         {
           color: colors[color],
-          textAlign: "right",
+          textAlign: "auto",
         },
         style,
       ]}

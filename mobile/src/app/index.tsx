@@ -1,49 +1,49 @@
-import { StyleSheet, View } from "react-native";
+import { View, Pressable } from "react-native";
+import { useTranslation } from "react-i18next";
 
 import { AppText } from "@/components/ui/AppText";
-import { colors, spacing, radius, layout } from "@/theme";
+import { colors, spacing, radius } from "@/theme";
 
 export default function IndexScreen() {
+  const { t, i18n } = useTranslation();
+
   return (
-    <View style={styles.container}>
+    <View
+      style={{
+        flex: 1,
+        justifyContent: "center",
+        padding: spacing[4],
+        gap: spacing[4],
+      }}
+    >
       <AppText variant="display">
-        مرحباً بك في أوارسَنيس
+        {t("auth.welcome")}
       </AppText>
 
-      <AppText variant="body" color="inkMuted">
-        اشتروا معاً، وفّروا أكثر
+      <AppText variant="body">
+        {t("auth.slogan")}
       </AppText>
 
-      <View style={styles.card}>
-        <AppText variant="title">
-          عرض جماعي
-        </AppText>
-
-        <AppText variant="priceLg" color="brandInk">
-          2,500 دج
-        </AppText>
-      </View>
-
-      <AppText variant="caption" color="successInk">
-        تم تحميل نظام التصميم بنجاح
-      </AppText>
+      {["ar", "fr", "en"].map((language) => (
+        <Pressable
+          key={language}
+          onPress={() => {
+            void i18n.changeLanguage(language);
+          }}
+          style={{
+            padding: spacing[3],
+            backgroundColor:
+              i18n.resolvedLanguage === language
+                ? colors.brandSoft
+                : colors.surfaceSunken,
+            borderRadius: radius.md,
+          }}
+        >
+          <AppText style={{ textAlign: "center" }}>
+            {language.toUpperCase()}
+          </AppText>
+        </Pressable>
+      ))}
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "center",
-    backgroundColor: colors.surface,
-    padding: layout.screenPadding,
-    gap: spacing[4],
-  },
-
-  card: {
-    backgroundColor: colors.brandSoft,
-    padding: spacing[4],
-    borderRadius: radius.xl,
-    gap: spacing[2],
-  },
-});
