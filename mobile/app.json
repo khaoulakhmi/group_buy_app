@@ -38,13 +38,18 @@
         {
           "supportsRTL": true,
           "forcesRTL": false,
-          "supportedLocales": ["ar", "fr", "en"]
+          "supportedLocales": [
+            "ar",
+            "fr",
+            "en"
+          ]
         }
       ],
       "expo-secure-store",
       "expo-image",
       "expo-status-bar",
-      "expo-localization"
+      "expo-localization",
+      "@react-native-community/datetimepicker"
     ],
     "experiments": {
       "typedRoutes": true,

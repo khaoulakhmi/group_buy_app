@@ -1,7 +1,7 @@
 import { View, Pressable } from "react-native";
 import { useTranslation } from "react-i18next";
 
-import { AppText } from "@/components/ui/AppText";
+import { AppText } from "@/components/ui/text/AppText";
 import { colors, spacing, radius } from "@/theme";
 
 export default function IndexScreen() {

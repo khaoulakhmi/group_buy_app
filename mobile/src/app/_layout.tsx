@@ -1,28 +1,15 @@
 import { useEffect } from "react";
 import { LocaleProvider, Stack } from "expo-router";
-import { useFonts } from "expo-font";
 import * as SplashScreen from "expo-splash-screen";
-
-import {
-  IBMPlexSansArabic_400Regular,
-  IBMPlexSansArabic_500Medium,
-  IBMPlexSansArabic_600SemiBold,
-  IBMPlexSansArabic_700Bold,
-} from "@expo-google-fonts/ibm-plex-sans-arabic";
-
-import { colors, fontFamily } from "@/theme";
+import { useAppFonts } from "@/hooks/useAppFonts";
+import { colors } from "@/theme";
 import "@/i18n";
 import { useTranslation } from "react-i18next";
 
 void SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const [fontsLoaded, fontError] = useFonts({
-    [fontFamily.regular]: IBMPlexSansArabic_400Regular,
-    [fontFamily.medium]: IBMPlexSansArabic_500Medium,
-    [fontFamily.semiBold]: IBMPlexSansArabic_600SemiBold,
-    [fontFamily.bold]: IBMPlexSansArabic_700Bold,
-  });
+  const [fontsLoaded, fontError] = useAppFonts();
   const { i18n } = useTranslation();
 
   const direction = i18n.dir();
