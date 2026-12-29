@@ -1,0 +1,105 @@
+import { StyleSheet } from "react-native";
+
+import {
+  colors,
+  spacing,
+  radius,
+  typography,
+} from "@/theme";
+
+export const styles = StyleSheet.create({
+  field: {
+    width: "100%",
+    gap: spacing[2],
+  },
+
+  container: {
+    minHeight: 52,
+    borderWidth: 1,
+    borderColor: colors.lineStrong,
+    borderRadius: radius.lg,
+    backgroundColor: colors.surface,
+  },
+
+  input: {
+    ...typography.body,
+    color: colors.ink,
+    minHeight: 52,
+    paddingHorizontal: spacing[3],
+    paddingVertical: spacing[2],
+  },
+
+  disabled: {
+    backgroundColor: colors.surfaceSunken,
+  },
+
+  disabledText: {
+    color: colors.inkMuted,
+  },
+
+  phoneContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    direction: "ltr",
+  },
+
+  phonePrefix: {
+    paddingHorizontal: spacing[3],
+    borderRightWidth: 1,
+    borderRightColor: colors.lineStrong,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing[2],
+  },
+
+  phoneInput: {
+    flex: 1,
+    textAlign: "left",
+    writingDirection: "ltr",
+  },
+
+  otpContainer: {
+    position: "relative",
+    direction: "ltr",
+  },
+
+  otpRow: {
+    flexDirection: "row",
+    gap: spacing[2],
+  },
+
+  otpCell: {
+    flex: 1,
+    minHeight: 56,
+    borderWidth: 1,
+    borderRadius: radius.lg,
+    backgroundColor: colors.surface,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  otpNativeInput: {
+    position: "absolute",
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    color: "transparent",
+    backgroundColor: "transparent",
+    textAlign: "left",
+  },
+});
+
+export function getInputBorderColor(
+  focused: boolean,
+  error?: string,
+  disabled?: boolean,
+) {
+  if (disabled) return colors.line;
+
+  if (error) return colors.dangerInk;
+
+  if (focused) return colors.brand;
+
+  return colors.lineStrong;
+}
