@@ -5,7 +5,9 @@
     "loading": "Veuillez patienter...",
     "back": "Retour",
     "retry": "Réessayer",
-    "confirm": "Confirmer"
+    "confirm": "Confirmer",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe"
   },
   "auth": {
     "welcome": "Bienvenue sur Ouarsenis",
@@ -23,5 +25,21 @@
   "errors": {
     "network": "Impossible de se connecter au serveur",
     "unexpected": "Une erreur inattendue est survenue"
-  }
+  },
+  "welcome": {
+  "brandName": "Ouarsenis",
+  "languageName": "Français",
+  "selectLanguage": "Choisissez votre langue",
+  "title": "Les commerces de votre ville dans une seule application",
+  "description": "Découvrez les offres des commerces locaux, achetez en groupe à de meilleurs prix, puis récupérez votre commande et payez en espèces.",
+  "allShops": "Tous les commerces",
+  "productImage": "Image du produit",
+  "step1": "Choisissez une offre et rejoignez le groupe",
+  "step2": "Une fois le groupe complet, recevez votre confirmation",
+  "step3": "Récupérez votre commande et payez en espèces",
+  "start": "Commencer",
+  "browseAsGuest": "Découvrir les produits sans compte",
+  "feedTitle": "Découvrir les offres",
+  "comingSoon": "Cette page est en cours de développement"
+}
 }

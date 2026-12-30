@@ -5,7 +5,9 @@
     "loading": "Please wait...",
     "back": "Back",
     "retry": "Try again",
-    "confirm": "Confirm"
+    "confirm": "Confirm",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   },
   "auth": {
     "welcome": "Welcome to Ouarsenis",
@@ -23,5 +25,21 @@
   "errors": {
     "network": "Unable to connect to the server",
     "unexpected": "An unexpected error occurred"
-  }
+  },
+  "welcome": {
+  "brandName": "Ouarsenis",
+  "languageName": "English",
+  "selectLanguage": "Choose your language",
+  "title": "Your city's shops in one app",
+  "description": "Discover local offers, buy together at better prices, then collect your order in store and pay in cash.",
+  "allShops": "All shops",
+  "productImage": "Product image",
+  "step1": "Choose an offer and join the group",
+  "step2": "Receive a confirmation once the group is complete",
+  "step3": "Collect your order in store and pay in cash",
+  "start": "Get started",
+  "browseAsGuest": "Browse products without an account",
+  "feedTitle": "Explore offers",
+  "comingSoon": "This page is under development"
+}
 }

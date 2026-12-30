@@ -1,11 +1,6 @@
 import { StyleSheet } from "react-native";
 
-import {
-  colors,
-  spacing,
-  radius,
-  typography,
-} from "@/theme";
+import { colors, spacing, radius, layout, typography } from "@/theme";
 
 export const styles = StyleSheet.create({
   field: {
@@ -87,6 +82,31 @@ export const styles = StyleSheet.create({
     color: "transparent",
     backgroundColor: "transparent",
     textAlign: "left",
+  },
+  inputRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    direction: "ltr",
+  },
+
+  inputRowRtl: {
+    flexDirection: "row-reverse",
+  },
+
+  flexInput: {
+    flex: 1,
+    minWidth: 0,
+  },
+
+  iconContainer: {
+    width: layout.minTouchTarget,
+    minHeight: layout.minTouchTarget,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  iconPressed: {
+    opacity: 0.6,
   },
 });
 

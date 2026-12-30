@@ -3,6 +3,8 @@ import type {
   ViewStyle,
 } from "react-native";
 
+import type { IconName } from "../icon/AppIcon";
+
 export type BaseInputProps = {
   label: string;
   value: string;
@@ -17,19 +19,34 @@ export type BaseInputProps = {
   style?: StyleProp<ViewStyle>;
 };
 
-export type TextInputProps = BaseInputProps & {
-  variant?: "text" | "email" | "password";
-
-  placeholder?: string;
-  maxLength?: number;
+type StartIconProps = {
+  startIcon?: IconName;
+  onStartIconPress?: () => void;
+  startIconAccessibilityLabel?: string;
 };
 
-export type PhoneInputProps = BaseInputProps & {
-  variant: "phone";
-
-  placeholder?: string;
-  countryCode?: "+213";
+type EndIconProps = {
+  endIcon?: IconName;
+  onEndIconPress?: () => void;
+  endIconAccessibilityLabel?: string;
 };
+
+export type TextInputProps = BaseInputProps &
+  StartIconProps &
+  EndIconProps & {
+    variant?: "text" | "email" | "password";
+
+    placeholder?: string;
+    maxLength?: number;
+  };
+
+export type PhoneInputProps = BaseInputProps &
+  EndIconProps & {
+    variant: "phone";
+
+    placeholder?: string;
+    countryCode?: "+213";
+  };
 
 export type OtpInputProps = BaseInputProps & {
   variant: "otp";

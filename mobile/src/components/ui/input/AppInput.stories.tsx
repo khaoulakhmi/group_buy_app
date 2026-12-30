@@ -149,3 +149,123 @@ export const PhoneFrench: Story = {
     locale: "fr",
   },
 };
+
+export const EmailWithIcon: Story = {
+  args: {
+    variant: "email",
+    label: "Email",
+    placeholder: "example@email.com",
+    value: "",
+    startIcon: "mail",
+    onChangeText: fn(),
+  },
+
+  parameters: {
+    locale: "en",
+  },
+};
+
+export const PasswordWithIcon: Story = {
+  args: {
+    variant: "password",
+    label: "Mot de passe",
+    value: "example123",
+    placeholder: "Mot de passe",
+    startIcon: "lock",
+    onChangeText: fn(),
+  },
+
+  parameters: {
+    locale: "fr",
+  },
+};
+
+export const PhoneWithIcon: Story = {
+  args: {
+    variant: "phone",
+    label: "رقم الهاتف",
+    value: "551234567",
+    endIcon: "check-circle",
+    onChangeText: fn(),
+  },
+
+  parameters: {
+    locale: "ar",
+  },
+};
+
+function SearchPreview({
+  label,
+  initialValue,
+  clearLabel,
+  onChangeText,
+}: {
+  label: string;
+  initialValue: string;
+  clearLabel: string;
+  onChangeText: (value: string) => void;
+}) {
+  const [value, setValue] = useState(initialValue);
+
+  function handleChange(text: string) {
+    setValue(text);
+    onChangeText(text);
+  }
+
+  return (
+    <AppInput
+      variant="text"
+      label={label}
+      value={value}
+      onChangeText={handleChange}
+      startIcon="search"
+      endIcon="x"
+      onEndIconPress={() => handleChange("")}
+      endIconAccessibilityLabel={clearLabel}
+    />
+  );
+}
+
+export const SearchEnglish: Story = {
+  args: {
+    variant: "text",
+    label: "Search products",
+    value: "Shoes",
+    onChangeText: fn(),
+  },
+
+  parameters: {
+    locale: "en",
+  },
+
+  render: (args) => (
+    <SearchPreview
+      label={args.label}
+      initialValue={args.value}
+      clearLabel="Clear search"
+      onChangeText={args.onChangeText}
+    />
+  ),
+};
+
+export const SearchArabic: Story = {
+  args: {
+    variant: "text",
+    label: "ابحث عن منتج",
+    value: "أحذية",
+    onChangeText: fn(),
+  },
+
+  parameters: {
+    locale: "ar",
+  },
+
+  render: (args) => (
+    <SearchPreview
+      label={args.label}
+      initialValue={args.value}
+      clearLabel="مسح البحث"
+      onChangeText={args.onChangeText}
+    />
+  ),
+};
