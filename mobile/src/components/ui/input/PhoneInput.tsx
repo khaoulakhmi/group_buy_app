@@ -52,12 +52,12 @@ export function PhoneInput({
         onChangeText={handleChange}
         placeholder={placeholder}
         placeholderTextColor={colors.inkMuted}
-        keyboardType="phone-pad"
+        keyboardType="phone-pad" // Add this
         autoComplete="tel-national"
-        autoCorrect={false}
+        autoCorrect={false} // Add this
         editable={!disabled}
         autoFocus={autoFocus}
-        onFocus={() => setFocused(true)}
+        onFocus={() => setFocused(true)} // Add this
         onBlur={() => setFocused(false)}
         underlineColorAndroid="transparent"
         accessibilityLabel={`${label} ${countryCode}`}
@@ -66,6 +66,7 @@ export function PhoneInput({
         style={[
           styles.input,
           styles.phoneInput,
+          styles.flexInput, // Add this
           disabled && styles.disabledText,
         ]}
       />
