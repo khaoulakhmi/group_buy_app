@@ -24,6 +24,8 @@ const meta: Meta<typeof WelcomeHero> = {
   args: {
     label: "كل المحلات",
     placeholderLabel: "صورة منتج",
+    firstImage: require("@/assets/images/img.jpg"),
+    secondImage: require("@/assets/images/img2.jpg"),
   },
 };
 

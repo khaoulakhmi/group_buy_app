@@ -1,49 +1,69 @@
-import { View, Pressable } from "react-native";
+import { Alert, StyleSheet } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { StatusBar } from "expo-status-bar";
+import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 
-import { AppText } from "@/components/ui/text/AppText";
-import { colors, spacing, radius } from "@/theme";
+import { WelcomeScreen } from "@/features/auth/screens/WelcomeScreen";
+import { colors } from "@/theme";
+
+import {
+  supportedLanguages,
+  type SupportedLanguage,
+} from "@/i18n";
+
+const languageNames: Record<SupportedLanguage, string> = {
+  ar: "العربية",
+  fr: "Français",
+  en: "English",
+};
 
 export default function IndexScreen() {
   const { t, i18n } = useTranslation();
 
+  function handleStart() {
+    router.push("/auth/login");
+  }
+
+  function handleBrowse() {
+    router.push("/public/feed");
+  }
+
+  function handleLanguagePress() {
+    Alert.alert(
+      t("welcome.selectLanguage"),
+      undefined,
+
+      supportedLanguages.map((language) => ({
+        text: languageNames[language],
+
+        onPress: () => {
+          void i18n.changeLanguage(language);
+        },
+      })),
+
+      {
+        cancelable: true,
+      }
+    );
+  }
+
   return (
-    <View
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        padding: spacing[4],
-        gap: spacing[4],
-      }}
-    >
-      <AppText variant="display">
-        {t("auth.welcome")}
-      </AppText>
+    <SafeAreaView style={styles.container}>
+      <StatusBar style="light" />
 
-      <AppText variant="body">
-        {t("auth.slogan")}
-      </AppText>
-
-      {["ar", "fr", "en"].map((language) => (
-        <Pressable
-          key={language}
-          onPress={() => {
-            void i18n.changeLanguage(language);
-          }}
-          style={{
-            padding: spacing[3],
-            backgroundColor:
-              i18n.resolvedLanguage === language
-                ? colors.brandSoft
-                : colors.surfaceSunken,
-            borderRadius: radius.md,
-          }}
-        >
-          <AppText style={{ textAlign: "center" }}>
-            {language.toUpperCase()}
-          </AppText>
-        </Pressable>
-      ))}
-    </View>
+      <WelcomeScreen
+        onStart={handleStart}
+        onBrowse={handleBrowse}
+        onLanguagePress={handleLanguagePress}
+      />
+    </SafeAreaView>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: colors.feedBg,
+  },
+});
