@@ -1,37 +1,51 @@
-import { StyleSheet } from "react-native";
+import {
+  Alert,
+  StyleSheet,
+} from "react-native";
+
 import { SafeAreaView } from "react-native-safe-area-context";
-import { router } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { router } from "expo-router";
+
 import { useTranslation } from "react-i18next";
 
-import { AppButton, AppText } from "@/components/ui";
-import { colors, layout, spacing } from "@/theme";
+import { LoginScreen } from "@/features/auth/screens/LoginScreen";
+
+import { colors } from "@/theme";
 
 export default function LoginRoute() {
   const { t } = useTranslation();
+
+  function handleBack() {
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace("/");
+    }
+  }
+
+  function handleSubmit() {
+    Alert.alert(
+      t("auth.previewTitle"),
+      t("auth.previewMessage"),
+    );
+  }
+
+  function handleSellerPress() {
+    Alert.alert(
+      t("auth.sellerContact"),
+      t("welcome.comingSoon"),
+    );
+  }
 
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar style="dark" />
 
-      <AppText variant="titleLg">
-        {t("auth.login")}
-      </AppText>
-
-      <AppText color="inkMuted">
-        {t("welcome.comingSoon")}
-      </AppText>
-
-      <AppButton
-        label={t("common.back")}
-        onPress={() => {
-          if (router.canGoBack()) {
-            router.back();
-          } else {
-            router.replace("/");
-          }
-        }}
-        variant="outline"
+      <LoginScreen
+        onBack={handleBack}
+        onSubmit={handleSubmit}
+        onSellerPress={handleSellerPress}
       />
     </SafeAreaView>
   );
@@ -41,8 +55,5 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: colors.surface,
-    justifyContent: "center",
-    padding: layout.screenPadding,
-    gap: spacing[4],
   },
 });

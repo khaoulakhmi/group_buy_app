@@ -20,26 +20,33 @@
     "enterOtp": "Saisissez le code de vérification reçu",
     "resendOtp": "Renvoyer le code",
     "invalidOtp": "Code de vérification invalide ou expiré",
-    "logout": "Se déconnecter"
+    "logout": "Se déconnecter",
+    "phoneLoginTitle": "Votre numéro de téléphone",
+    "phoneLoginDescription": "Nous vous enverrons un code de vérification par SMS.",
+    "sendOtp": "Envoyer le code",
+    "termsNotice": "En continuant, vous acceptez les conditions d’utilisation et la politique de confidentialité.",
+    "sellerContact": "Vous êtes commerçant ? Contactez-nous pour ouvrir un compte vendeur",
+    "previewTitle": "Aperçu de la connexion",
+    "previewMessage": "Le numéro est valide. Aucun SMS n’a encore été envoyé."
   },
   "errors": {
     "network": "Impossible de se connecter au serveur",
     "unexpected": "Une erreur inattendue est survenue"
   },
   "welcome": {
-  "brandName": "Ouarsenis",
-  "languageName": "Français",
-  "selectLanguage": "Choisissez votre langue",
-  "title": "Les commerces de votre ville dans une seule application",
-  "description": "Découvrez les offres des commerces locaux, achetez en groupe à de meilleurs prix, puis récupérez votre commande et payez en espèces.",
-  "allShops": "Tous les commerces",
-  "productImage": "Image du produit",
-  "step1": "Choisissez une offre et rejoignez le groupe",
-  "step2": "Une fois le groupe complet, recevez votre confirmation",
-  "step3": "Récupérez votre commande et payez en espèces",
-  "start": "Commencer",
-  "browseAsGuest": "Découvrir les produits sans compte",
-  "feedTitle": "Découvrir les offres",
-  "comingSoon": "Cette page est en cours de développement"
-}
+    "brandName": "Ouarsenis",
+    "languageName": "Français",
+    "selectLanguage": "Choisissez votre langue",
+    "title": "Les commerces de votre ville dans une seule application",
+    "description": "Découvrez les offres des commerces locaux, achetez en groupe à de meilleurs prix, puis récupérez votre commande et payez en espèces.",
+    "allShops": "Tous les commerces",
+    "productImage": "Image du produit",
+    "step1": "Choisissez une offre et rejoignez le groupe",
+    "step2": "Une fois le groupe complet, recevez votre confirmation",
+    "step3": "Récupérez votre commande et payez en espèces",
+    "start": "Commencer",
+    "browseAsGuest": "Découvrir les produits sans compte",
+    "feedTitle": "Découvrir les offres",
+    "comingSoon": "Cette page est en cours de développement"
+  }
 }
