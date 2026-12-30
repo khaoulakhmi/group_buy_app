@@ -1,9 +1,11 @@
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 
 import {
   AppIcon,
   type IconName,
 } from "../icon/AppIcon";
+
+import { AppIconButton } from "../icon-button/AppIconButton";
 
 import type { ColorToken } from "@/theme";
 
@@ -24,38 +26,31 @@ export function InputIcon({
   accessibilityLabel,
   disabled = false,
 }: InputIconProps) {
-  const icon = (
-    <AppIcon
-      name={name}
-      size={20}
-      color={disabled ? "inkMuted" : color}
-    />
-  );
-
-  if (!onPress) {
+  if (onPress) {
     return (
-      <View
-        style={styles.iconContainer}
-        accessible={false}
-      >
-        {icon}
-      </View>
+      <AppIconButton
+        name={name}
+        onPress={onPress}
+        accessibilityLabel={accessibilityLabel ?? name}
+        variant="ghost"
+        size="compact"
+        iconSize={20}
+        color={color}
+        disabled={disabled}
+      />
     );
   }
 
   return (
-    <Pressable
-      onPress={onPress}
-      disabled={disabled}
-      accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel ?? name}
-      accessibilityState={{ disabled }}
-      style={({ pressed }) => [
-        styles.iconContainer,
-        pressed && styles.iconPressed,
-      ]}
+    <View
+      style={styles.iconContainer}
+      accessible={false}
     >
-      {icon}
-    </Pressable>
+      <AppIcon
+        name={name}
+        size={20}
+        color={disabled ? "inkMuted" : color}
+      />
+    </View>
   );
 }
