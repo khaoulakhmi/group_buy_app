@@ -27,7 +27,17 @@
     "termsNotice": "En continuant, vous acceptez les conditions d’utilisation et la politique de confidentialité.",
     "sellerContact": "Vous êtes commerçant ? Contactez-nous pour ouvrir un compte vendeur",
     "previewTitle": "Aperçu de la connexion",
-    "previewMessage": "Le numéro est valide. Aucun SMS n’a encore été envoyé."
+    "previewMessage": "Le numéro est valide. Aucun SMS n’a encore été envoyé.",
+    "otpDescription": "Saisissez le code de vérification à 6 chiffres.",
+    "changePhone": "Modifier le numéro",
+    "verifyOtp": "Confirmer le code",
+    "didNotReceiveOtp": "Vous n’avez pas reçu le code ?",
+    "resendIn": "Renvoyer le code dans {{time}}",
+    "otpExpiresIn": "Le code expire dans {{time}}",
+    "otpExpired": "Le code a expiré. Demandez un nouveau code.",
+    "otpPreviewNotice": "Mode aperçu : aucun SMS n’a été envoyé.",
+    "verifyPreviewMessage": "Le format du code est valide. Le serveur ne l’a pas encore vérifié.",
+    "resendPreviewMessage": "Le compteur a été réinitialisé pour l’aperçu uniquement."
   },
   "errors": {
     "network": "Impossible de se connecter au serveur",

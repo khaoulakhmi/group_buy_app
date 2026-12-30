@@ -27,7 +27,17 @@
     "termsNotice": "By continuing, you agree to the terms of use and privacy policy.",
     "sellerContact": "Own a shop? Contact us to open a seller account",
     "previewTitle": "Login preview",
-    "previewMessage": "The phone number is valid. No SMS has been sent yet."
+    "previewMessage": "The phone number is valid. No SMS has been sent yet.",
+    "otpDescription": "Enter the six-digit verification code.",
+    "changePhone": "Change phone number",
+    "verifyOtp": "Verify code",
+    "didNotReceiveOtp": "Didn't receive the code?",
+    "resendIn": "Resend code in {{time}}",
+    "otpExpiresIn": "Code expires in {{time}}",
+    "otpExpired": "The code has expired. Request a new code.",
+    "otpPreviewNotice": "Preview mode: no SMS has been sent.",
+    "verifyPreviewMessage": "The code format is valid. It has not been verified by the server.",
+    "resendPreviewMessage": "The countdown has restarted for preview purposes only."
   },
   "errors": {
     "network": "Unable to connect to the server",
