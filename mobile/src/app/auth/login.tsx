@@ -1,20 +1,46 @@
 import { Alert, StyleSheet } from "react-native";
 
 import { SafeAreaView } from "react-native-safe-area-context";
+
 import { StatusBar } from "expo-status-bar";
-import { router } from "expo-router";
+
+import {
+  Redirect,
+  router,
+} from "expo-router";
 
 import { useTranslation } from "react-i18next";
 
 import { LoginScreen } from "@/features/auth/screens/LoginScreen";
 
-import { colors } from "@/theme";
+import { useRequestOtp } from "@/hooks/useAuthMutations";
+
+import { getAuthErrorKey } from "@/utils/authErrors";
+
 import { useOtpStore } from "@/store/otp.store";
+
+import { useAuthStore } from "@/store/auth.store";
+
+import { colors } from "@/theme";
 
 export default function LoginRoute() {
   const { t } = useTranslation();
-  const beginChallenge = useOtpStore((state) => state.beginChallenge);
+
+  const requestOtp = useRequestOtp();
+
+  const beginChallenge = useOtpStore(
+    (state) => state.beginChallenge,
+  );
+
+  const session = useAuthStore(
+    (state) => state.session,
+  );
+
   function handleBack() {
+    if (requestOtp.isPending) {
+      return;
+    }
+
     if (router.canGoBack()) {
       router.back();
     } else {
@@ -23,13 +49,45 @@ export default function LoginRoute() {
   }
 
   function handleSubmit(phone: string) {
-    beginChallenge(phone);
+    if (requestOtp.isPending) {
+      return;
+    }
 
-    router.push("/auth/verify");
+    requestOtp.mutate(
+      { phone },
+      {
+        onSuccess: (data) => {
+          beginChallenge(phone, {
+            expiresIn: data.expiresIn,
+            resendAfter: data.resendAfter,
+          });
+
+          requestOtp.reset();
+
+          router.push("/auth/verify");
+        },
+      },
+    );
   }
 
   function handleSellerPress() {
-    Alert.alert(t("auth.sellerContact"), t("welcome.comingSoon"));
+    Alert.alert(
+      t("auth.sellerContact"),
+      t("welcome.comingSoon"),
+    );
+  }
+
+  const submitError = requestOtp.isError
+    ? t(
+        getAuthErrorKey(
+          requestOtp.error,
+          "request",
+        ),
+      )
+    : undefined;
+
+  if (session) {
+    return <Redirect href="/auth/session-preview" />;
   }
 
   return (
@@ -40,6 +98,8 @@ export default function LoginRoute() {
         onBack={handleBack}
         onSubmit={handleSubmit}
         onSellerPress={handleSellerPress}
+        loading={requestOtp.isPending}
+        submitError={submitError}
       />
     </SafeAreaView>
   );

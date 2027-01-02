@@ -41,7 +41,12 @@
   },
   "errors": {
     "network": "Unable to connect to the server",
-    "unexpected": "An unexpected error occurred"
+    "unexpected": "An unexpected error occurred",
+    "timeout": "The request timed out. Please try again.",
+    "sessionExpired": "Your session has expired.",
+    "accountBlocked": "Your account is blocked.",
+    "rateLimited": "Too many requests. Please try again later.",
+    "smsUnavailable": "The SMS service is currently unavailable."
   },
   "welcome": {
     "brandName": "Ouarsenis",

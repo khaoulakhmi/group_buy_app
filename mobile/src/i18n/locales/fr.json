@@ -41,7 +41,12 @@
   },
   "errors": {
     "network": "Impossible de se connecter au serveur",
-    "unexpected": "Une erreur inattendue est survenue"
+    "unexpected": "Une erreur inattendue est survenue",
+    "timeout": "Le délai de connexion a expiré. Réessayez.",
+    "sessionExpired": "Votre session a expiré.",
+    "accountBlocked": "Votre compte est bloqué.",
+    "rateLimited": "Trop de demandes. Réessayez plus tard.",
+    "smsUnavailable": "Le service SMS est actuellement indisponible."
   },
   "welcome": {
     "brandName": "Ouarsenis",
