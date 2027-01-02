@@ -79,6 +79,7 @@ export const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
+    opacity: 0.01,
     color: "transparent",
     backgroundColor: "transparent",
     textAlign: "left",
